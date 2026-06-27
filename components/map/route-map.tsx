@@ -6,7 +6,12 @@ import { MapContainer, Marker, Polyline, Popup, TileLayer, useMap } from "react-
 import { RouteMarkerPopup } from "@/components/map/route-marker-popup";
 import { RouteMapError } from "@/components/map/route-map-error";
 import { Card, CardContent } from "@/components/ui/card";
-import { routeBounds, routeLine } from "@/data/route-data";
+import {
+  raigmoreToWeemRouteLine,
+  routeBounds,
+  routeLine,
+  weemToRaigmoreReturnRouteLine,
+} from "@/data/route-data";
 import { routeMarkers } from "@/data/route-markers";
 import { logger } from "@/lib/logger";
 import type { RouteMarker } from "@/lib/route-schema";
@@ -17,6 +22,12 @@ const LOCH_TORRIDON_MARKER_IDS = [
   "loch-torridon-land-1",
   "loch-torridon-land-2",
   "loch-torridon-land-3",
+] as const;
+const LOCH_TULLA_MARKER_IDS = ["truck-and-loch-tulla-view", "loch-tulla-view"] as const;
+const TUMMEL_BRIDGE_MARKER_IDS = [
+  "tummel-bridge",
+  "tummel-bridge-east",
+  "tummel-bridge-stone",
 ] as const;
 
 const LOCH_TORRIDON_PARKING_POSITION = {
@@ -33,6 +44,23 @@ const LOCH_TORRIDON_DEMERGED_OFFSETS: Record<
   "loch-torridon-land-3": { lat: -0.00045, lng: 0 },
 };
 
+const LOCH_TULLA_DEMERGED_OFFSETS: Record<
+  (typeof LOCH_TULLA_MARKER_IDS)[number],
+  { lat: number; lng: number }
+> = {
+  "truck-and-loch-tulla-view": { lat: 0, lng: -0.000815 },
+  "loch-tulla-view": { lat: 0, lng: 0.000815 },
+};
+
+const TUMMEL_BRIDGE_DEMERGED_OFFSETS: Record<
+  (typeof TUMMEL_BRIDGE_MARKER_IDS)[number],
+  { lat: number; lng: number }
+> = {
+  "tummel-bridge": { lat: 0, lng: -0.00082 },
+  "tummel-bridge-east": { lat: 0, lng: 0.00082 },
+  "tummel-bridge-stone": { lat: -0.00045, lng: 0 },
+};
+
 type MarkerCluster = {
   id: string;
   lat: number;
@@ -43,6 +71,16 @@ type MarkerCluster = {
 function isLochTorridonClusterMarker(marker: RouteMarker) {
   return LOCH_TORRIDON_MARKER_IDS.includes(
     marker.id as (typeof LOCH_TORRIDON_MARKER_IDS)[number],
+  );
+}
+
+function isLochTullaClusterMarker(marker: RouteMarker) {
+  return LOCH_TULLA_MARKER_IDS.includes(marker.id as (typeof LOCH_TULLA_MARKER_IDS)[number]);
+}
+
+function isTummelBridgeClusterMarker(marker: RouteMarker) {
+  return TUMMEL_BRIDGE_MARKER_IDS.includes(
+    marker.id as (typeof TUMMEL_BRIDGE_MARKER_IDS)[number],
   );
 }
 
@@ -115,14 +153,28 @@ function createMarkerClusters(markers: RouteMarker[]) {
 }
 
 function getDemergedMarkerPosition(marker: RouteMarker) {
-  if (!isLochTorridonClusterMarker(marker)) {
-    return [marker.lat, marker.lng] satisfies [number, number];
+  if (isLochTorridonClusterMarker(marker)) {
+    const offset =
+      LOCH_TORRIDON_DEMERGED_OFFSETS[marker.id as (typeof LOCH_TORRIDON_MARKER_IDS)[number]];
+
+    return [marker.lat + offset.lat, marker.lng + offset.lng] satisfies [number, number];
   }
 
-  const offset =
-    LOCH_TORRIDON_DEMERGED_OFFSETS[marker.id as (typeof LOCH_TORRIDON_MARKER_IDS)[number]];
+  if (isLochTullaClusterMarker(marker)) {
+    const offset =
+      LOCH_TULLA_DEMERGED_OFFSETS[marker.id as (typeof LOCH_TULLA_MARKER_IDS)[number]];
 
-  return [marker.lat + offset.lat, marker.lng + offset.lng] satisfies [number, number];
+    return [marker.lat + offset.lat, marker.lng + offset.lng] satisfies [number, number];
+  }
+
+  if (isTummelBridgeClusterMarker(marker)) {
+    const offset =
+      TUMMEL_BRIDGE_DEMERGED_OFFSETS[marker.id as (typeof TUMMEL_BRIDGE_MARKER_IDS)[number]];
+
+    return [marker.lat + offset.lat, marker.lng + offset.lng] satisfies [number, number];
+  }
+
+  return [marker.lat, marker.lng] satisfies [number, number];
 }
 
 function FitRouteBounds() {
@@ -255,6 +307,8 @@ export function RouteMap() {
   useEffect(() => {
     logger.info("route.loaded", {
       coordinateCount: routeLine.length,
+      raigmoreToWeemCoordinateCount: raigmoreToWeemRouteLine.length,
+      weemToRaigmoreReturnCoordinateCount: weemToRaigmoreReturnRouteLine.length,
       markerCount: routeMarkers.length,
     });
   }, []);
@@ -296,6 +350,14 @@ export function RouteMap() {
           <Polyline
             pathOptions={{ color: "#0f766e", opacity: 0.88, weight: 6 }}
             positions={routeLine}
+          />
+          <Polyline
+            pathOptions={{ color: "#0f2a5f", opacity: 0.9, weight: 6 }}
+            positions={raigmoreToWeemRouteLine}
+          />
+          <Polyline
+            pathOptions={{ color: "#0f2a5f", opacity: 0.9, weight: 6 }}
+            positions={weemToRaigmoreReturnRouteLine}
           />
           <RouteMarkerLayer markerIcon={markerIcon} createClusterIcon={createClusterIcon} />
           <FitRouteBounds />

@@ -19,6 +19,12 @@ export const imageManifest: RouteImageManifestEntry[] = [
     "format": "webp"
   },
   {
+    "source": "cairngorms_view.jpg",
+    "output": "/route-images/cairngorms-view-960.webp",
+    "width": 960,
+    "format": "webp"
+  },
+  {
     "source": "glen_docherty_viewpoint.jpg",
     "output": "/route-images/glen-docherty-viewpoint-960.webp",
     "width": 960,
@@ -61,6 +67,24 @@ export const imageManifest: RouteImageManifestEntry[] = [
     "format": "webp"
   },
   {
+    "source": "loch_tulla_view.jpg",
+    "output": "/route-images/loch-tulla-view-960.webp",
+    "width": 960,
+    "format": "webp"
+  },
+  {
+    "source": "river_brann_east.jpg",
+    "output": "/route-images/river-brann-east-960.webp",
+    "width": 960,
+    "format": "webp"
+  },
+  {
+    "source": "river_brann_west.jpg",
+    "output": "/route-images/river-brann-west-960.webp",
+    "width": 960,
+    "format": "webp"
+  },
+  {
     "source": "shieldaig_1.jpg",
     "output": "/route-images/shieldaig-1-960.webp",
     "width": 960,
@@ -75,6 +99,36 @@ export const imageManifest: RouteImageManifestEntry[] = [
   {
     "source": "shieldaig_hotel_breakfast_view.jpeg",
     "output": "/route-images/shieldaig-hotel-breakfast-view-960.webp",
+    "width": 960,
+    "format": "webp"
+  },
+  {
+    "source": "stob_dearg.jpg",
+    "output": "/route-images/stob-dearg-960.webp",
+    "width": 960,
+    "format": "webp"
+  },
+  {
+    "source": "truck_and_loch_tulla_view.jpg",
+    "output": "/route-images/truck-and-loch-tulla-view-960.webp",
+    "width": 960,
+    "format": "webp"
+  },
+  {
+    "source": "tummel_bridge.jpg",
+    "output": "/route-images/tummel-bridge-960.webp",
+    "width": 960,
+    "format": "webp"
+  },
+  {
+    "source": "tummel_bridge_east.jpg",
+    "output": "/route-images/tummel-bridge-east-960.webp",
+    "width": 960,
+    "format": "webp"
+  },
+  {
+    "source": "tummel_bridge_stone.jpg",
+    "output": "/route-images/tummel-bridge-stone-960.webp",
     "width": 960,
     "format": "webp"
   }

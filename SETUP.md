@@ -193,6 +193,28 @@ export const routeWaypoints = [
   { name: "Lochcarron A896 return", lat: 57.408, lng: -5.489 },
   { name: "A832 junction west of Achnasheen", lat: 57.5807, lng: -5.0722 },
 ];
+
+export const raigmoreToWeemWaypoints = [
+  { name: "Raigmore Hospital", lat: 57.4736, lng: -4.193 },
+  { name: "Dalnacardoch A9 minor road turnoff", lat: 56.80649, lng: -4.09524 },
+  { name: "Trinafour", lat: 56.75576, lng: -4.08873 },
+  { name: "Bohespic Road", lat: 56.726825127171, lng: -4.0689154734706 },
+  { name: "Tummel Bridge", lat: 56.70795, lng: -4.02319 },
+  { name: "Weem", lat: 56.62571, lng: -3.88755 },
+];
+
+export const weemToRaigmoreReturnWaypoints = [
+  { name: "Weem", lat: 56.62571, lng: -3.88755 },
+  { name: "Aberfeldy", lat: 56.619075, lng: -3.868471 },
+  { name: "Lix Toll A827 and A85 junction", lat: 56.44083, lng: -4.35744 },
+  { name: "Crianlarich A85 and A82 junction", lat: 56.39311, lng: -4.61899 },
+  { name: "Fort William A82", lat: 56.81962, lng: -5.10599 },
+  { name: "Spean Bridge A82", lat: 56.89258, lng: -4.92059 },
+  { name: "Fort Augustus A82", lat: 57.14564, lng: -4.681 },
+  { name: "Drumnadrochit A82", lat: 57.33734, lng: -4.48 },
+  { name: "Longman A9 and A82 roundabout", lat: 57.49173, lng: -4.21505 },
+  { name: "Raigmore Hospital", lat: 57.4736, lng: -4.193 },
+];
 ```
 
 Generate `data/route.geojson` once during setup, review it visually, then commit it. Do not call a public route API from the browser on every page load. A static route file makes the app faster, more reliable, and easier to deploy on Vercel.
