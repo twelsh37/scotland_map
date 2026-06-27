@@ -1,7 +1,7 @@
 "use client";
 
 import L, { type LatLngBoundsExpression } from "leaflet";
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { MapContainer, Marker, Polyline, Popup, TileLayer, useMap } from "react-leaflet";
 import { RouteMarkerPopup } from "@/components/map/route-marker-popup";
 import { RouteMapError } from "@/components/map/route-map-error";
@@ -9,6 +9,121 @@ import { Card, CardContent } from "@/components/ui/card";
 import { routeBounds, routeLine } from "@/data/route-data";
 import { routeMarkers } from "@/data/route-markers";
 import { logger } from "@/lib/logger";
+import type { RouteMarker } from "@/lib/route-schema";
+
+const CLUSTER_DISTANCE_METERS = 100;
+const CLUSTER_EXPAND_ZOOM = 16;
+const LOCH_TORRIDON_MARKER_IDS = [
+  "loch-torridon-land-1",
+  "loch-torridon-land-2",
+  "loch-torridon-land-3",
+] as const;
+
+const LOCH_TORRIDON_PARKING_POSITION = {
+  lat: 57.52755,
+  lng: -5.5665,
+};
+
+const LOCH_TORRIDON_DEMERGED_OFFSETS: Record<
+  (typeof LOCH_TORRIDON_MARKER_IDS)[number],
+  { lat: number; lng: number }
+> = {
+  "loch-torridon-land-1": { lat: 0, lng: -0.00084 },
+  "loch-torridon-land-2": { lat: 0, lng: 0.00084 },
+  "loch-torridon-land-3": { lat: -0.00045, lng: 0 },
+};
+
+type MarkerCluster = {
+  id: string;
+  lat: number;
+  lng: number;
+  markers: RouteMarker[];
+};
+
+function isLochTorridonClusterMarker(marker: RouteMarker) {
+  return LOCH_TORRIDON_MARKER_IDS.includes(
+    marker.id as (typeof LOCH_TORRIDON_MARKER_IDS)[number],
+  );
+}
+
+function toRadians(value: number) {
+  return (value * Math.PI) / 180;
+}
+
+function getDistanceMeters(
+  first: Pick<RouteMarker, "lat" | "lng">,
+  second: Pick<RouteMarker, "lat" | "lng">,
+) {
+  const earthRadiusMeters = 6_371_000;
+  const latDelta = toRadians(second.lat - first.lat);
+  const lngDelta = toRadians(second.lng - first.lng);
+  const firstLat = toRadians(first.lat);
+  const secondLat = toRadians(second.lat);
+  const haversine =
+    Math.sin(latDelta / 2) ** 2 +
+    Math.cos(firstLat) * Math.cos(secondLat) * Math.sin(lngDelta / 2) ** 2;
+
+  return earthRadiusMeters * 2 * Math.atan2(Math.sqrt(haversine), Math.sqrt(1 - haversine));
+}
+
+function getMarkerClusterCenter(markers: RouteMarker[]) {
+  if (markers.every(isLochTorridonClusterMarker)) {
+    return LOCH_TORRIDON_PARKING_POSITION;
+  }
+
+  return {
+    lat: markers.reduce((total, marker) => total + marker.lat, 0) / markers.length,
+    lng: markers.reduce((total, marker) => total + marker.lng, 0) / markers.length,
+  };
+}
+
+function createMarkerClusters(markers: RouteMarker[]) {
+  const clusters: MarkerCluster[] = [];
+
+  for (const marker of markers) {
+    const cluster = clusters.find(
+      (candidate) =>
+        getDistanceMeters(marker, { lat: candidate.lat, lng: candidate.lng }) <=
+        CLUSTER_DISTANCE_METERS,
+    );
+
+    if (cluster) {
+      cluster.markers.push(marker);
+      const center = getMarkerClusterCenter(cluster.markers);
+      cluster.lat = center.lat;
+      cluster.lng = center.lng;
+    } else {
+      clusters.push({
+        id: marker.id,
+        lat: marker.lat,
+        lng: marker.lng,
+        markers: [marker],
+      });
+    }
+  }
+
+  return clusters.map((cluster) => {
+    const center = getMarkerClusterCenter(cluster.markers);
+
+    return {
+      ...cluster,
+      id: cluster.markers.map((marker) => marker.id).join("--"),
+      lat: center.lat,
+      lng: center.lng,
+    };
+  });
+}
+
+function getDemergedMarkerPosition(marker: RouteMarker) {
+  if (!isLochTorridonClusterMarker(marker)) {
+    return [marker.lat, marker.lng] satisfies [number, number];
+  }
+
+  const offset =
+    LOCH_TORRIDON_DEMERGED_OFFSETS[marker.id as (typeof LOCH_TORRIDON_MARKER_IDS)[number]];
+
+  return [marker.lat + offset.lat, marker.lng + offset.lng] satisfies [number, number];
+}
 
 function FitRouteBounds() {
   const map = useMap();
@@ -21,6 +136,97 @@ function FitRouteBounds() {
   return null;
 }
 
+function RouteMarkerLayer({
+  markerIcon,
+  createClusterIcon,
+}: {
+  markerIcon: L.DivIcon;
+  createClusterIcon: (count: number) => L.DivIcon;
+}) {
+  const map = useMap();
+  const [zoom, setZoom] = useState(map.getZoom());
+
+  useEffect(() => {
+    const updateZoom = () => setZoom(map.getZoom());
+
+    map.on("zoomend", updateZoom);
+
+    return () => {
+      map.off("zoomend", updateZoom);
+    };
+  }, [map]);
+
+  if (zoom >= CLUSTER_EXPAND_ZOOM) {
+    return (
+      <>
+        {routeMarkers.map((marker) => {
+          const [lat, lng] = getDemergedMarkerPosition(marker);
+          const displayMarker = { ...marker, lat, lng };
+
+          return (
+            <Marker
+              eventHandlers={{
+                click: () => logger.info("map.marker_opened", { markerId: marker.id }),
+              }}
+              icon={markerIcon}
+              key={marker.id}
+              position={[lat, lng]}
+              title={marker.title}
+            >
+              <Popup closeButton maxWidth={320} minWidth={288}>
+                <RouteMarkerPopup marker={displayMarker} />
+              </Popup>
+            </Marker>
+          );
+        })}
+      </>
+    );
+  }
+
+  return (
+    <>
+      {createMarkerClusters(routeMarkers).map((cluster) => {
+        if (cluster.markers.length === 1) {
+          const marker = cluster.markers[0];
+
+          return (
+            <Marker
+              eventHandlers={{
+                click: () => logger.info("map.marker_opened", { markerId: marker.id }),
+              }}
+              icon={markerIcon}
+              key={marker.id}
+              position={[marker.lat, marker.lng]}
+              title={marker.title}
+            >
+              <Popup closeButton maxWidth={320} minWidth={288}>
+                <RouteMarkerPopup marker={marker} />
+              </Popup>
+            </Marker>
+          );
+        }
+
+        return (
+          <Marker
+            eventHandlers={{
+              click: () => {
+                logger.info("map.marker_cluster_opened", {
+                  markerIds: cluster.markers.map((marker) => marker.id),
+                });
+                map.flyTo([cluster.lat, cluster.lng], CLUSTER_EXPAND_ZOOM, { duration: 0.8 });
+              },
+            }}
+            icon={createClusterIcon(cluster.markers.length)}
+            key={cluster.id}
+            position={[cluster.lat, cluster.lng]}
+            title={`${cluster.markers.length} photo markers`}
+          />
+        );
+      })}
+    </>
+  );
+}
+
 export function RouteMap() {
   const markerIcon = useMemo(
     () =>
@@ -30,6 +236,18 @@ export function RouteMap() {
         iconSize: [36, 36],
         iconAnchor: [18, 18],
         popupAnchor: [0, -18],
+      }),
+    [],
+  );
+
+  const createClusterIcon = useMemo(
+    () => (count: number) =>
+      L.divIcon({
+        className: "",
+        html: `<span class="route-photo-marker route-photo-marker-stack" aria-label="${count} stacked photo markers">${count}</span>`,
+        iconSize: [40, 40],
+        iconAnchor: [20, 20],
+        popupAnchor: [0, -20],
       }),
     [],
   );
@@ -79,20 +297,7 @@ export function RouteMap() {
             pathOptions={{ color: "#0f766e", opacity: 0.88, weight: 6 }}
             positions={routeLine}
           />
-          {routeMarkers.map((marker) => (
-            <Marker
-              eventHandlers={{
-                click: () => logger.info("map.marker_opened", { markerId: marker.id }),
-              }}
-              icon={markerIcon}
-              key={marker.id}
-              position={[marker.lat, marker.lng]}
-            >
-              <Popup closeButton maxWidth={320} minWidth={288}>
-                <RouteMarkerPopup marker={marker} />
-              </Popup>
-            </Marker>
-          ))}
+          <RouteMarkerLayer markerIcon={markerIcon} createClusterIcon={createClusterIcon} />
           <FitRouteBounds />
         </MapContainer>
       </CardContent>
