@@ -7,7 +7,6 @@ const routeWaypoints = [
   { name: "Maryburgh", lat: 57.5746, lng: -4.4405 },
   { name: "Achnasheen", lat: 57.5807, lng: -5.0722 },
   { name: "Kinlochewe", lat: 57.6054, lng: -5.3025 },
-  { name: "Torridon", lat: 57.5431, lng: -5.5156 },
   { name: "Shieldaig War Memorial north entrance", lat: 57.525938, lng: -5.648042 },
   { name: "Shieldaig Mary Street parking, Strathcarron IV54 8XN", lat: 57.522985, lng: -5.650623 },
 ];
