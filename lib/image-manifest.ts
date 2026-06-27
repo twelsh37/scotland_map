@@ -13,26 +13,20 @@ export const imageManifest: RouteImageManifestEntry[] = [
     "format": "webp"
   },
   {
+    "source": "glen_docherty_viewpoint.jpg",
+    "output": "/route-images/glen-docherty-viewpoint-960.webp",
+    "width": 960,
+    "format": "webp"
+  },
+  {
     "source": "liathach.jpg",
     "output": "/route-images/liathach-960.webp",
     "width": 960,
     "format": "webp"
   },
   {
-    "source": "loche_ewe_view_1.jpg",
-    "output": "/route-images/loche-ewe-view-1-960.webp",
-    "width": 960,
-    "format": "webp"
-  },
-  {
-    "source": "loch_a_chuilinn.jpg",
-    "output": "/route-images/loch-a-chuilinn-960.webp",
-    "width": 960,
-    "format": "webp"
-  },
-  {
-    "source": "loch_ewe_view_2.jpg",
-    "output": "/route-images/loch-ewe-view-2-960.webp",
+    "source": "loch_a_chroisg.jpg",
+    "output": "/route-images/loch-a-chroisg-960.webp",
     "width": 960,
     "format": "webp"
   },
@@ -43,26 +37,26 @@ export const imageManifest: RouteImageManifestEntry[] = [
     "format": "webp"
   },
   {
-    "source": "loch_maree_land_1.jpg",
-    "output": "/route-images/loch-maree-land-1-960.webp",
+    "source": "loch_torridan_land_1.jpg",
+    "output": "/route-images/loch-torridan-land-1-960.webp",
     "width": 960,
     "format": "webp"
   },
   {
-    "source": "loch_maree_land_2.jpg",
-    "output": "/route-images/loch-maree-land-2-960.webp",
+    "source": "loch_torridan_land_2.jpg",
+    "output": "/route-images/loch-torridan-land-2-960.webp",
     "width": 960,
     "format": "webp"
   },
   {
-    "source": "loch_maree_land_3.jpg",
-    "output": "/route-images/loch-maree-land-3-960.webp",
+    "source": "loch_torridan_land_3.jpg",
+    "output": "/route-images/loch-torridan-land-3-960.webp",
     "width": 960,
     "format": "webp"
   },
   {
-    "source": "loch_maree_seaward_1.jpg",
-    "output": "/route-images/loch-maree-seaward-1-960.webp",
+    "source": "loch_torridan_seaward_1.jpg",
+    "output": "/route-images/loch-torridan-seaward-1-960.webp",
     "width": 960,
     "format": "webp"
   },
