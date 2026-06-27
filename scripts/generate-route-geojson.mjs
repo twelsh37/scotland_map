@@ -4,11 +4,11 @@ import path from "node:path";
 const routes = [
   {
     key: "shieldaigLoop",
-    name: "Inverness Train Station to Shieldaig loop",
+    name: "Raigmore Hospital to Shieldaig loop",
     waypointsExportName: "routeWaypoints",
     lineExportName: "routeLine",
     waypoints: [
-      { name: "Inverness Train Station", lat: 57.4791, lng: -4.2247 },
+      { name: "Raigmore Hospital", lat: 57.4736, lng: -4.193 },
       { name: "Tore Roundabout", lat: 57.5615, lng: -4.4214 },
       { name: "Maryburgh", lat: 57.5746, lng: -4.4405 },
       { name: "Achnasheen", lat: 57.5807, lng: -5.0722 },

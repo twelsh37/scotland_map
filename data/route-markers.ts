@@ -17,7 +17,8 @@ const markers = [
   {
     id: "an-teallach",
     title: "An Teallach",
-    description: "A mountain view from the Wester Ross section of the journey.",
+    description:
+      "An Teallach in Wester Ross, famed for its rugged ridge and unforgettable views, which in turn,  makes it one of The UK's stand out mountains",
     lat: 57.556585,
     lng: -5.404545,
     image: {
@@ -82,7 +83,8 @@ const markers = [
   {
     id: "beinn-eighe",
     title: "Beinn Eighe",
-    description: "A dramatic Torridon mountain view on the approach to the west coast.",
+    description:
+      "Beinn Eighe in Wester Ross, its pale slopes and scattered pines giving a quieter side to the Torridon mountains",
     lat: 57.56519018988623,
     lng: -5.362168392014058,
     image: {
@@ -276,8 +278,9 @@ const markers = [
   },
   {
     id: "shieldaig-hotel-breakfast-view",
-    title: "Shieldaig Hotel Breakfast View",
-    description: "A portrait view from Shieldaig Bar and Coastal Kitchen after completing the drive.",
+    title: "Tigh An Eilean Hotel Breakfast view",
+    description:
+      "A portrait view from Tigh An Eilean, whilst awaiting breakfast. I can thoroughly recommend it. Very tasty. I had just completed the drive over from Inverness.",
     lat: 57.522462,
     lng: -5.65084,
     image: {

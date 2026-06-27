@@ -335,7 +335,7 @@ export function RouteMap() {
     <Card className="overflow-hidden">
       <CardContent className="p-0">
         <MapContainer
-          aria-label="Scrollable map showing the road route from Inverness to Shieldaig"
+          aria-label="Scrollable map showing the road route from Raigmore Hospital to Shieldaig"
           center={[57.56, -4.95]}
           className="route-map"
           maxZoom={18}

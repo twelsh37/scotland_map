@@ -1,6 +1,6 @@
 # Route Photo Map Setup
 
-This document bootstraps a Next.js web application that displays a scrollable map route from Inverness Train Station to Shieldaig, Scotland. The route should include clickable photo markers that open optimized images from points along the journey.
+This document bootstraps a Next.js web application that displays a scrollable map route from Raigmore Hospital to Shieldaig, Scotland. The route should include clickable photo markers that open optimized images from points along the journey.
 
 The map provider choice for this setup is OpenStreetMap, using a client-side Leaflet map and a static route file so the deployed app does not depend on a live routing API for normal page loads.
 
@@ -12,7 +12,7 @@ Route reference: [Google Maps route](https://maps.app.goo.gl/v9h2DkdcXt3KspJc6)
 - Use TypeScript, React components, Tailwind CSS, ESLint, and shadcn/ui.
 - Do not use a `src` directory.
 - Display a scrollable, zoomable OpenStreetMap-based map.
-- Draw the road route from Inverness Train Station to Shieldaig.
+- Draw the road route from Raigmore Hospital to Shieldaig.
 - Add clickable markers at selected latitude/longitude points.
 - Show an optimized route photograph when each marker is clicked.
 - Keep original JPG images in `originals/` and serve optimized derivatives from `public/route-images/`.
@@ -166,7 +166,7 @@ Important conventions:
 
 The target journey is:
 
-- Inverness Train Station, Academy St, Inverness IV1 1DA
+- Raigmore Hospital, Inverness
 - Drive along A835, A832, and A896
 - Head towards Strothers Ln; continue to follow B865
 - At the roundabout, take the 4th exit onto A82
@@ -183,7 +183,7 @@ Use these approximate route anchor points when generating or checking route data
 
 ```ts
 export const routeWaypoints = [
-  { name: "Inverness Train Station", lat: 57.4791, lng: -4.2247 },
+  { name: "Raigmore Hospital", lat: 57.4736, lng: -4.193 },
   { name: "Tore Roundabout", lat: 57.5615, lng: -4.4214 },
   { name: "Maryburgh", lat: 57.5746, lng: -4.4405 },
   { name: "Achnasheen", lat: 57.5807, lng: -5.0722 },
@@ -499,5 +499,5 @@ Make the first implementation commit only after the checks pass:
 
 ```cmd
 git add .
-git commit -m "Build Inverness to Shieldaig route photo map"
+git commit -m "Build Raigmore to Shieldaig route photo map"
 ```

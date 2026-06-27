@@ -1,4 +1,4 @@
-import { Camera, MapPinned, Route } from "lucide-react";
+import { Camera, MapPinned } from "lucide-react";
 import { RouteMapShell } from "@/components/map/route-map-shell";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -14,12 +14,14 @@ export default function Home() {
           </Badge>
           <div className="space-y-4">
             <h1 className="max-w-4xl text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl">
-              Inverness to Shieldaig route photo map
+              Highland Roads and Hospital Visits
             </h1>
             <p className="max-w-3xl text-lg leading-8 text-slate-700">
-              Follow the road west from Inverness Train Station through the A835, A832,
-              and A896 to Shieldaig. Click each marker to open a photograph from that
-              point on the journey.
+              One morning from Raigmore we slipped west to Shieldaig for breakfast by
+              the sea; on another day the road led south to Weem, then back by Fort
+              William and up the Great Glen to Inverness and the hospital. Follow the
+              map markers to revisit each halt and the Highland landscape that made
+              those hours away from the ward feel wider.
             </p>
           </div>
         </div>
@@ -27,12 +29,16 @@ export default function Home() {
         <Card>
           <CardContent className="grid gap-4 p-5">
             <div className="flex items-center gap-3">
-              <Route className="h-5 w-5 text-teal-700" aria-hidden="true" />
-              <span className="text-sm font-medium">Static OpenStreetMap route</span>
+              <MapPinned className="h-5 w-5 text-teal-700" aria-hidden="true" />
+              <span className="text-sm font-medium">
+                Route 1 - A835, A832, and A896 - 106.7 miles
+              </span>
             </div>
             <div className="flex items-center gap-3">
               <MapPinned className="h-5 w-5 text-teal-700" aria-hidden="true" />
-              <span className="text-sm font-medium">A835, A832, and A896 corridor</span>
+              <span className="text-sm font-medium">
+                Route 2 - A9, B846, A827, A85, A82 - 248.7 miles
+              </span>
             </div>
             <div className="flex items-center gap-3">
               <Camera className="h-5 w-5 text-teal-700" aria-hidden="true" />

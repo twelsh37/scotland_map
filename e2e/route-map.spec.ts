@@ -10,7 +10,7 @@ test("loads the route map and opens a marker popup", async ({ page }) => {
 
   await page.goto("/");
 
-  await expect(page.getByRole("heading", { name: /Inverness to Shieldaig route photo map/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Highland Roads and Hospital Visits/i })).toBeVisible();
   await expect(page.locator(".route-map")).toBeVisible();
 
   await page.locator(".route-photo-marker").first().click();

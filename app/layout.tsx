@@ -3,9 +3,9 @@ import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Inverness to Shieldaig Route Photo Map",
+  title: "Highland Roads and Hospital Visits",
   description:
-    "An interactive route map from Inverness Train Station to Shieldaig with clickable photo stops along the journey.",
+    "An interactive route map from Raigmore Hospital to Shieldaig with clickable photo stops along the journey.",
 };
 
 export default function RootLayout({
