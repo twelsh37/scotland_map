@@ -31,6 +31,12 @@ export const imageManifest: RouteImageManifestEntry[] = [
     "format": "webp"
   },
   {
+    "source": "glen_coe_approach_buachaille_etive_mòr.jpg",
+    "output": "/route-images/glen-coe-approach-buachaille-etive-mor-960.webp",
+    "width": 960,
+    "format": "webp"
+  },
+  {
     "source": "loch_a_chroisg.jpg",
     "output": "/route-images/loch-a-chroisg-960.webp",
     "width": 960,

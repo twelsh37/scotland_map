@@ -171,6 +171,19 @@ const markers = [
     },
   },
   {
+    id: "glen-coe-approach-buachaille-etive-mor",
+    title: "Glen Coe Approach to Buachaille Etive Mor",
+    description: "A view on the Glen Coe approach toward Buachaille Etive Mor.",
+    lat: 56.651767824849706,
+    lng: -4.853636258421667,
+    image: {
+      src: "/route-images/glen-coe-approach-buachaille-etive-mor-960.webp",
+      width: 960,
+      height: 720,
+      alt: "Glen Coe approach view toward Buachaille Etive Mor",
+    },
+  },
+  {
     id: "truck-and-loch-tulla-view",
     title: "Truck and Loch Tulla View",
     description: "A roadside view across Loch Tulla on the return route north.",
