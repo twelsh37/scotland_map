@@ -80,16 +80,16 @@ const markers = [
     },
   },
   {
-    id: "liathach",
-    title: "Liathach",
+    id: "beinn-eighe",
+    title: "Beinn Eighe",
     description: "A dramatic Torridon mountain view on the approach to the west coast.",
-    lat: 57.5585,
-    lng: -5.4588,
+    lat: 57.56519018988623,
+    lng: -5.362168392014058,
     image: {
-      src: "/route-images/liathach-960.webp",
+      src: "/route-images/beinn-eighe-960.webp",
       width: 960,
       height: 720,
-      alt: "Mountain view of Liathach near Torridon",
+      alt: "Mountain view of Beinn Eighe near Torridon",
     },
   },
   {

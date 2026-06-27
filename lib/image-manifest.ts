@@ -13,14 +13,14 @@ export const imageManifest: RouteImageManifestEntry[] = [
     "format": "webp"
   },
   {
-    "source": "glen_docherty_viewpoint.jpg",
-    "output": "/route-images/glen-docherty-viewpoint-960.webp",
+    "source": "beinn_eighe.jpg",
+    "output": "/route-images/beinn-eighe-960.webp",
     "width": 960,
     "format": "webp"
   },
   {
-    "source": "liathach.jpg",
-    "output": "/route-images/liathach-960.webp",
+    "source": "glen_docherty_viewpoint.jpg",
+    "output": "/route-images/glen-docherty-viewpoint-960.webp",
     "width": 960,
     "format": "webp"
   },
