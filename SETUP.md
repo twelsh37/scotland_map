@@ -190,6 +190,8 @@ export const routeWaypoints = [
   { name: "Kinlochewe", lat: 57.6054, lng: -5.3025 },
   { name: "Shieldaig War Memorial north entrance", lat: 57.525938, lng: -5.648042 },
   { name: "Shieldaig Mary Street parking, Strathcarron IV54 8XN", lat: 57.522985, lng: -5.650623 },
+  { name: "Lochcarron A896 return", lat: 57.408, lng: -5.489 },
+  { name: "A832 junction west of Achnasheen", lat: 57.5807, lng: -5.0722 },
 ];
 ```
 
